@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UFE University Portal</title>
+    <style>
+        :root {
+            --bg-deep: #0b0f1a;
+            --bg-card: #161c2d;
+            --accent-cyan: #00f2ff;
+            --text-main: #ffffff;
+            --text-dim: #94a3b8;
+            --btn-red: #ff4d4d;
+            
+            /* Major Colors */
+            --arch-green: #4ade80;
+            --mech-dark-green: #166534;
+            --ai-blue: #3b82f6;
+            --lang-purple: #6366f1;
+            --bus-orange: #f97316;
+            --econ-brown: #c2410c;
+            --hosp-yellow: #eab308;
+            --mkt-red: #dc2626;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-main);
+        }
+
+        .mobile-frame {
+            width: 380px;
+            height: 800px;
+            background-color: var(--bg-deep);
+            border: 12px solid #2d3748;
+            border-radius: 45px;
+            position: relative;
+            overflow: hidden;
+            padding: 40px 24px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+        }
+
+        .logo-container { text-align: left; margin-bottom: 20px; }
+        .ufe-logo { width: 80px; height: auto; }
+
+        .page {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        .page.active { display: flex; }
+
+        /* Typography */
+        h1 { font-size: 36px; line-height: 1; text-transform: uppercase; margin-bottom: 20px; }
+        h1 span { color: var(--accent-cyan); display: block; }
+        .title-md { font-size: 24px; text-align: center; margin-bottom: 20px; font-weight: bold; }
+        
+        /* Registration Form */
+        .input-group { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+        input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #2d3748;
+            padding: 16px; border-radius: 12px; color: white; outline: none;
+        }
+
+        /* Major Grid */
+        .major-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; }
+        .major-box {
+            padding: 15px; border-radius: 12px; font-size: 10px; font-weight: 800;
+            text-transform: uppercase; min-height: 80px; display: flex;
+            align-items: center; justify-content: center; text-align: center;
+            cursor: pointer; transition: transform 0.2s; line-height: 1.2;
+        }
+        .major-box:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+        /* Overview Content */
+        .overview-card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid rgba(0, 242, 255, 0.2);
+        }
+        .overview-card h2 { color: var(--accent-cyan); margin-bottom: 15px; text-transform: uppercase; font-size: 18px; }
+        .overview-card p { font-size: 14px; line-height: 1.6; color: var(--text-main); }
+
+        /* Buttons */
+        .red-btn {
+            margin-top: auto;
+            background: linear-gradient(90deg, #ff4d4d, #f12711);
+            color: white; border: none; padding: 18px; border-radius: 12px;
+            font-weight: bold; text-transform: uppercase; cursor: pointer;
+            text-align: center; margin-bottom: 10px;
+        }
+
+        .action-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 15px;
+            padding-bottom: 10px;
+        }
+        .back-btn-red {
+            flex: 1;
+            background-color: var(--btn-red);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .next-btn-blue {
+            flex: 1;
+            background-color: var(--ai-blue);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="mobile-frame">
+        <div class="logo-container">
+            <img src="https://via.placeholder.com/150x50/161c2d/ffffff?text=UFE+LOGO" alt="UFE Logo" class="ufe-logo">
+        </div>
+
+        <div id="page1" class="page active">
+            <p style="font-size: 10px; color: var(--accent-cyan); letter-spacing: 2px;">• OFFICIAL PORTAL</p>
+            <h1>Welcome to <span>UFE University</span></h1>
+            <p style="color: var(--text-dim); font-size: 14px;">Explore our world-class programs.</p>
+            <button class="red-btn" onclick="showPage('page2')">Get Started →</button>
+        </div>
+
+        <div id="page2" class="page">
+            <h2 class="title-md">Register to Begin</h2>
+            <div class="input-group">
+                <input type="text" placeholder="First Name">
+                <input type="text" placeholder="Last Name">
+                <input type="email" placeholder="Email Address">
+            </div>
+            <button class="red-btn" onclick="showPage('page3')">Next</button>
+        </div>
+
+        <div id="page3" class="page">
+            <h2 class="title-md">Choose Your Major</h2>
+            <div class="major-grid">
+                <div class="major-box" style="background: var(--mkt-red);" onclick="showPage('page4')">Digital Marketing</div>
+                <div class="major-box" style="background: var(--mech-dark-green);" onclick="showPage('page7')">Mechanical and Mechatronics Engineering</div>
+                <div class="major-box" style="background: var(--ai-blue);" onclick="showPage('page8')">AI and Data Science Engineering</div>
+                <div class="major-box" style="background: var(--lang-purple);" onclick="showPage('page10')">Embedded Systems and Robotics Engineering</div>
+                <div class="major-box" style="background: var(--lang-purple);" onclick="showPage('page11')">Applied Foreign Languages</div>
+                <div class="major-box" style="background: var(--bus-orange);" onclick="showPage('page12')">Business Informatics and Data Analytics</div>
+                <div class="major-box" style="background: var(--econ-brown);" onclick="showPage('page13')">Economics and Management</div>
+                <div class="major-box" style="background: var(--hosp-yellow); color: black;" onclick="showPage('page6')">Hospitality Management</div>
+                <div class="major-box" style="background: var(--ai-blue);" onclick="showPage('page9')">Cybersecurity</div>
+                <div class="major-box" style="background: var(--arch-green);" onclick="showPage('page5')">Architecture and Urbanism Engineering</div>
+            </div>
+            
+            <div class="action-row">
+                <button class="back-btn-red" onclick="showPage('page2')">Back</button>
+                <button class="next-btn-blue" onclick="showPage('page14')">Next</button>
+            </div>
+        </div>
+
+        <div id="page14" class="page">
+            <div class="overview-card" style="text-align: center;">
+                <h2 style="font-size: 24px;">Success!</h2>
+                
+                <p>We are here cllick on the red button is start the game to know your future</p>
+            
+            </div>
+            <button class="red-btn" onclick="showPage('page1')">Return to Home</button>
+        </div>
+
+        <div id="page4" class="page">
+            <div class="overview-card">
+                <h2>Digital Marketing</h2>
+                <p><strong>Overview:</strong> A 3-year dual French-Egyptian degree in Digital Marketing (in partnership with IUT de Blois – Université de Tours), taught in English.</p>
+                <br>
+                <p>It prepares students for careers in digital communication, web development, and content creation, with skills in marketing strategy, multimedia production, and website design.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page5" class="page">
+            <div class="overview-card">
+                <h2>Architecture & Urbanism</h2>
+                <p>A 4-year Architectural Engineering program offering an Egyptian bachelor’s degree, taught in English and French.</p>
+                <br>
+                <p>It includes specializations in architectural design, urban planning, and rehabilitation, and ends with a graduation project to apply practical skills.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page6" class="page">
+            <div class="overview-card">
+                <h2>Hospitality Management</h2>
+                <p><strong>Overview:</strong> 3-year Hotel Management program offering an international degree in partnership with Paris 1 Panthéon Sorbonne University, taught in English.</p>
+                <br>
+                <p>It prepares students for hospitality careers with skills in management, marketing, operations, and service quality, leading to entry- and mid-level roles locally and internationally.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page7" class="page">
+            <div class="overview-card">
+                <h2>Mechanical Engineering</h2>
+                <p>📌 Short Summary</p>
+                <p>A 4-year Mechanical Engineering program taught in English, offering an Egyptian bachelor’s degree with the option to pursue a French master’s through partnerships with University of Haute Alsace and CY Cergy Paris University.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page8" class="page">
+            <div class="overview-card">
+                <h2>AI & Data Science</h2>
+                <p>📌 Short Summary</p>
+                <p>A 4-year Artificial Intelligence & Data Science Engineering program taught in English, offering an Egyptian bachelor’s degree with the option to pursue a French master’s.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page9" class="page">
+            <div class="overview-card">
+                <h2>Cybersecurity</h2>
+                <p>📌 Short Summary</p>
+                <p>A 4-year Cybersecurity & Communications Engineering program taught in English, offering an Egyptian bachelor’s degree with the option to pursue a French master’s.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page10" class="page">
+            <div class="overview-card">
+                <h2>Embedded Systems & Robotics</h2>
+                <p>📌 Short Summary</p>
+                <p>A 4-year Embedded Systems & Robotics Engineering program taught in English, offering an Egyptian bachelor’s degree with the option to pursue a French master’s.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page11" class="page">
+            <div class="overview-card">
+                <h2>Applied Foreign Languages</h2>
+                <p>📌 Short Summary</p>
+                <p>A program in Applied Foreign Languages offered in partnership with Sorbonne Nouvelle University.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page12" class="page">
+            <div class="overview-card">
+                <h2>Business Informatics</h2>
+                <p>📌 Short Summary</p>
+                <p>A 3-year Franco-Egyptian dual degree in Business Informatics & Data Analytics in partnership with IUT de Vannes – University of Southern Brittany, taught in English.</p>
+                <br>
+                <p>It trains students in data analysis, programming, statistics, and database management to support business decision-making, with pathways to master’s programs in France, Europe, or UFE.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+        <div id="page13" class="page">
+            <div class="overview-card">
+                <h2>Economics & Management</h2>
+                <p>📌 Short Summary</p>
+                <p>A 3-year Franco-Egyptian dual degree in Economics & Management in partnership with Nantes University, taught in English and French.</p>
+                <br>
+                <p>It provides a French bachelor’s degree (180 ECTS) and prepares students for master’s studies in France, Europe, or Egypt. The program covers economics, accounting, marketing, HR, and business management.</p>
+            </div>
+            <button class="red-btn" style="margin-top: 20px;" onclick="showPage('page3')">← Back to Majors</button>
+        </div>
+
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
